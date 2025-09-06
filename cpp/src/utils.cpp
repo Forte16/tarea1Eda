@@ -1,6 +1,8 @@
 #include "utils.hpp"
+#include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <numeric>
 
 float vec_compute_distance(const float* u, const float* v, size_t dim){
     float d = 0;
@@ -48,4 +50,13 @@ void print_array(const float *array, size_t d){
         std::cout << array[i] << " ";
     }
     std::cout<< std::endl;
+}
+
+std::vector<size_t> argsort(const std::vector<float>& values){ // returns the indices that would sort the array
+    std::vector<size_t> indices(values.size());
+    std::iota(indices.begin(), indices.end(), 0);
+    std::sort(indices.begin(), indices.end(), [&](size_t i, size_t j){
+        return values[i] < values[j];
+    });
+    return indices;
 }
