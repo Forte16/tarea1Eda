@@ -1,6 +1,7 @@
 #include "utils.hpp"
 #include "matrix.hpp"
 #include "cluster.hpp"
+#include "simsearch.hpp"
 
 
 
@@ -20,19 +21,27 @@ int main(int args, char* vargs[]){
     // mat.setRow(0, x);
     // mat.show();
     // return 0;
-    std::string str_data("../data_eda.npy");
+    std::string str_data("../../data_eda.npy");
     Matrix mat(str_data);
-    const float *row = mat.getRow(999);
+
+    Matrix clusters(0, 0);
+    SimSearch ss(mat, clusters);
+    const float *query = mat.getRow(0);
+    std::vector<size_t> inds = ss.search_without(query, 10);
+    std::cout << "Indices of the 10 nearest neighbors:";
+    print_vector(inds);
+
+    // const float *row = mat.getRow(999);
     
-    print_array(row, mat.getDim());
-    Cluster cluster(mat, 8);
-    cluster.applyClustering();    
-    std::cout << "--- print clusters" << std::endl;
-    cluster.print_clusters();
-    std::vector<size_t> inds_0= cluster.getInds(0);
-    std::vector<size_t> inds_1= cluster.getInds(1);
-    print_vector(inds_0);
-    print_vector(inds_1);
+    // print_array(row, mat.getDim());
+    // Cluster cluster(mat, 8);
+    // cluster.applyClustering();    
+    // std::cout << "--- print clusters" << std::endl;
+    // cluster.print_clusters();
+    // std::vector<size_t> inds_0= cluster.getInds(0);
+    // std::vector<size_t> inds_1= cluster.getInds(1);
+    // print_vector(inds_0);
+    // print_vector(inds_1);
     
     
     return 0;
