@@ -34,6 +34,9 @@ std::vector<size_t> SimSearch::search_with_clusters(const float *query, size_t t
     size_t dim = mat_data.getDim();
     Matrix centroids = mat_clusters.getCentroids();
     std::vector<float> centroid_distances(k);
+    if (k == 0) {
+        return search_without(query, top_k); // Fallback to search without clustering
+    }
 
     auto start = high_resolution_clock::now();
     for (size_t i = 0; i < k; i++) {

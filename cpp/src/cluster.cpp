@@ -60,7 +60,10 @@ void Cluster::update_centroids(){
 
 
 void Cluster::applyClustering(){
-    // random    
+    // random
+    if (k_clusters == 0) {
+        return; // Nothing to do if there are no clusters
+    }
     mat_centroids.setAllRandom();
     float dif_clusters  = 1000;
     float epsilon = 0.001 ;
