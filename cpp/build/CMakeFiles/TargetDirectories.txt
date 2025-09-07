@@ -1,3 +1,0 @@
-/home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/build/CMakeFiles/test.dir
-/home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/build/CMakeFiles/edit_cache.dir
-/home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/build/CMakeFiles/rebuild_cache.dir
