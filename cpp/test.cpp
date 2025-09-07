@@ -31,12 +31,12 @@ int main(int args, char* vargs[]){
     std::vector<size_t> inds_without = ss.search_without(query, 15);
     std::cout << "Indices of the 10 nearest neighbors withoput clustering: ";
     print_vector(inds_without);
-    std::cout << ss.getComparisonCount() << std::endl;
+    std::cout << "Comparison count: " << ss.getComparisonCount() << std::endl;
 
     std::vector<size_t> inds_with = ss.search_with_clusters(query, 15);
     std::cout << "Indices of the 10 nearest neighbors with clustering: ";
     print_vector(inds_with);
-    std::cout << ss.getComparisonCount() << std::endl;
+    std::cout << "Comparison count: " << ss.getComparisonCount() << std::endl;
 
     // const float *row = mat.getRow(999);
     
