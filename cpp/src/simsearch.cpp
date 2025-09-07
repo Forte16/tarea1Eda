@@ -3,8 +3,12 @@
 #include <algorithm>
 #include <numeric>
 #include <iostream>
+#include <chrono>
 
-SimSearch::SimSearch(const Matrix &data, const Cluster &clusters) : mat_data(data), mat_clusters(clusters), comparison_count(0) {} // Constructor
+using namespace std::chrono;
+
+SimSearch::SimSearch(const Matrix &data, const Cluster &clusters) : mat_data(data), mat_clusters(clusters), comparison_count(0),
+                    last_time_without_sort(0), last_time_with_sort(0) {} // Constructor
 
 std::vector<size_t> SimSearch::search_without(const float *query, size_t top_k) {
     resetComparisonCount();
@@ -12,12 +16,15 @@ std::vector<size_t> SimSearch::search_without(const float *query, size_t top_k) 
     size_t dim = mat_data.getDim();  // dimension of each data point
     std::vector<float> distances(n); // vector to store distances
 
+    auto start = high_resolution_clock::now();
     for (size_t i = 0; i < n; i++) {
         const float *row = mat_data.getRow(i);
         distances[i] = vec_compute_distance(query, row, dim);
         comparison_count++;
     }
     std::vector<size_t> indices = argsort(distances);
+    auto end_distances = high_resolution_clock::now();
+    last_time_without_sort = duration_cast<microseconds>(end_distances - start).count();
     return std::vector<size_t>(indices.begin(), indices.begin() + top_k); // return top_k indices
 }
 
@@ -27,6 +34,8 @@ std::vector<size_t> SimSearch::search_with_clusters(const float *query, size_t t
     size_t dim = mat_data.getDim();
     Matrix centroids = mat_clusters.getCentroids();
     std::vector<float> centroid_distances(k);
+
+    auto start = high_resolution_clock::now();
     for (size_t i = 0; i < k; i++) {
         const float* centroid = centroids.getRow(i);
         centroid_distances[i] = vec_compute_distance(query, centroid, dim);
@@ -50,6 +59,9 @@ std::vector<size_t> SimSearch::search_with_clusters(const float *query, size_t t
         comparison_count++;
     }
     std::vector<size_t> sorted_candidates_indices = argsort(candidate_distances);
+    auto end_centroid_sort = high_resolution_clock::now();
+
+    last_time_with_sort = duration_cast<microseconds>(end_centroid_sort - start).count();
     std::vector<size_t> result;
     for (size_t i = 0; i < std::min(top_k, sorted_candidates_indices.size()); i++){
         result.push_back(candidates_indices[sorted_candidates_indices[i]]);
@@ -66,3 +78,10 @@ void SimSearch::resetComparisonCount() {
     comparison_count = 0;
 }
 
+double SimSearch::getLastTimeWithoutSort() const {
+    return last_time_without_sort;
+}
+
+double SimSearch::getLastTimeWithSort() const {
+    return last_time_with_sort;
+}
