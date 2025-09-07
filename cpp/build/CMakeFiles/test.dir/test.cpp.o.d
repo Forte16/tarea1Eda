@@ -163,4 +163,5 @@ CMakeFiles/test.dir/test.cpp.o: \
  /usr/include/c++/13/bits/istream.tcc \
  /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/include/cluster.hpp \
  /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/include/matrix.hpp \
- /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/include/simsearch.hpp
+ /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/include/simsearch.hpp \
+ /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/include/cluster.hpp

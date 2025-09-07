@@ -9,6 +9,8 @@ class Matrix{
     public:
         Matrix(size_t _n = 0, size_t _dim  = 0);
         Matrix(const std::string &str_file);
+        Matrix(const Matrix& other);
+        Matrix& operator=(const Matrix& other);
         void setAllRandom();
         const float *getRow(size_t row) const;
         void setRow(size_t row, float* vector);

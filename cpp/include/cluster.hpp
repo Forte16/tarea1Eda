@@ -18,6 +18,9 @@ class Cluster{
         const float *getCentroid(size_t i);
         std::vector<size_t> getInds(size_t i);
         void print_clusters() const;
+        Matrix getCentroids() const;
+        const std::vector<size_t>* getAllInds() const;
+        size_t getK() const;
         virtual ~Cluster();
 };
 #endif

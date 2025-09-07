@@ -91,6 +91,18 @@ void Cluster::print_clusters() const{
     mat_centroids.show();
 }
 
+Matrix Cluster::getCentroids() const{
+    return mat_centroids;
+}
+
+const std::vector<size_t>* Cluster::getAllInds() const{
+    return inds;
+}
+
+size_t Cluster::getK() const{
+    return k_clusters;
+}
+
 Cluster::~Cluster(){
     if (inds!= nullptr){
         delete[] inds;           

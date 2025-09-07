@@ -24,12 +24,19 @@ int main(int args, char* vargs[]){
     std::string str_data("../../data_eda.npy");
     Matrix mat(str_data);
 
-    Matrix clusters(0, 0);
+    Cluster clusters(mat, 128);
+    clusters.applyClustering();
     SimSearch ss(mat, clusters);
-    const float *query = mat.getRow(0);
-    std::vector<size_t> inds = ss.search_without(query, 10);
-    std::cout << "Indices of the 10 nearest neighbors:";
-    print_vector(inds);
+    const float *query = mat.getRow(999);
+    std::vector<size_t> inds_without = ss.search_without(query, 15);
+    std::cout << "Indices of the 10 nearest neighbors withoput clustering: ";
+    print_vector(inds_without);
+    std::cout << ss.getComparisonCount() << std::endl;
+
+    std::vector<size_t> inds_with = ss.search_with_clusters(query, 15);
+    std::cout << "Indices of the 10 nearest neighbors with clustering: ";
+    print_vector(inds_with);
+    std::cout << ss.getComparisonCount() << std::endl;
 
     // const float *row = mat.getRow(999);
     

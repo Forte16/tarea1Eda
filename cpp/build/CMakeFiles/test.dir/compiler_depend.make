@@ -392,6 +392,7 @@ CMakeFiles/test.dir/src/matrix.cpp.o: /home/rodolfo/Documents/VSCode/universidad
   /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h
 
 CMakeFiles/test.dir/src/simsearch.cpp.o: /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/src/simsearch.cpp \
+  /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/include/cluster.hpp \
   /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/include/matrix.hpp \
   /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/include/simsearch.hpp \
   /home/rodolfo/Documents/VSCode/universidad/EDA/Tarea1/cpp/include/utils.hpp \

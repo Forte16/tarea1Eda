@@ -62,6 +62,33 @@ Matrix::Matrix(const std::string &str_file) : data(nullptr), n(0), dim(0){
     std::cout << "data loaded ok " << std::endl; 
 }
 
+Matrix::Matrix(const Matrix& other) : n(other.n), dim(other.dim) {
+    size_t size = n * dim;
+    if (size > 0) {
+        data = new float[size];
+        std::copy(other.data, other.data + size, data);
+    } else {
+        data = nullptr;
+    }
+}
+
+Matrix& Matrix::operator=(const Matrix& other){
+    if (this == &other) {
+        return *this;
+    }
+    delete[] data;
+    n = other.n;
+    dim = other.dim;
+    size_t size = n * dim;
+    if (size > 0) {
+        data = new float[size];
+        std::copy(other.data, other.data + size, data);
+    } else {
+        data = nullptr;
+    }
+    return *this;
+}
+
 void Matrix::setAllRandom(){
     for(size_t i = 0 ; i < n * dim ; i++){
         data[i] = static_cast<float>(rand()) / RAND_MAX;
