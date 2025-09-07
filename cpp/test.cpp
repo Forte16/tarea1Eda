@@ -32,13 +32,13 @@ int main(int args, char* vargs[]){
     std::cout << "Indices of the 10 nearest neighbors withoput clustering: ";
     print_vector(inds_without);
     std::cout << "Comparison count: " << ss.getComparisonCount() << std::endl;
-    std::cout << "Time without sort (microseconds): " << ss.getLastTimeWithoutSort() << std::endl;
+    std::cout << "Time without clustering (microseconds): " << ss.getTimeWithoutClustering() << std::endl;
 
     std::vector<size_t> inds_with = ss.search_with_clusters(query, 15);
     std::cout << "Indices of the 10 nearest neighbors with clustering: ";
     print_vector(inds_with);
     std::cout << "Comparison count: " << ss.getComparisonCount() << std::endl;
-    std::cout << "Time with sort (microseconds): " << ss.getLastTimeWithSort() << std::endl;
+    std::cout << "Time with clustering (microseconds): " << ss.getTimeWithClustering() << std::endl;
 
     // const float *row = mat.getRow(999);
     
